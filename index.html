@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="analytics.js?v=20261117c"></script>
+<script src="analytics.js?v=20261125a"></script>
 <title>Warg Robotics</title>
 <meta name="description" content="High resolution FPV cameras. Digital video at 60 ms glass to glass, recorded onboard while it streams, out to any HDMI screen.">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="High resolution FPV cameras. Digital video at 60 ms glass to glass, recorded onboard while it streams, out to any HDMI screen.">
 <meta name="twitter:image" content="https://wargrobotics.com/img/og.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="warg.css?v=20261117c">
+<link rel="stylesheet" href="warg.css?v=20261125a">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
       </a>
       <div class="nav-links">
         <a href="#features" aria-current="page">Features</a>
-        <a href="#products">Products</a>
+        <a href="/support">Support</a>
       </div>
       <a class="btn btn-solid nav-buy" href="#products">See the cameras</a>
     </div>
@@ -97,9 +97,13 @@
 <div class="subnav">
   <div class="wrap">
     <span class="who">Warg</span>
-    <nav aria-label="Product sections">
-      <a href="#products">Products</a>
+    <!-- The quick links are for jumping around the page. "Products" is not
+         among them because the button beside them already goes there, and
+         two controls to one destination in one bar is just clutter. -->
+    <nav aria-label="Page sections">
       <a href="#features">Features</a>
+      <a href="#latency">Latency</a>
+      <a href="#web-app">Web app</a>
     </nav>
     <a class="btn btn-solid" href="#products">See the cameras</a>
   </div>
@@ -436,64 +440,60 @@
 
 
   <!-- ============ the signal path ============
-       The latency total only means something once you can see what it is
-       crossing, so the five stages are drawn on the hardware they happen
-       in rather than as an abstract bar. ======================== -->
+       The sixty milliseconds, drawn as the thing itself: a bar divided by
+       where the time is spent. The over-the-air hop is a gap rather than a
+       segment, because it is the one stage that costs nothing.
 
-
-  <!-- ============ owner reviews ============
-       The rail and the card markup are final; the content is NOT. Every card
-       below is a brief for a review that still has to be collected. Nothing
-       here may be written for them — a made-up customer review is a fake
-       review. Replace each placeholder with a real, attributable quote:
-
-         <article class="car-card review">
-           <blockquote class="review-q">Their words.</blockquote>
-           <p class="review-who"><b>Name</b><span>What they fly, where</span></p>
-         </article>
-
-       Every card below is PLACEHOLDER COPY, tagged as such on the card itself.
-       Swap each one for a real, attributable quote and drop the .review-tag
-       line; delete the section entirely if it would ship before they exist. -->
-  <section class="sec sunk" id="reviews">
+       THE PER-STAGE SPLIT NEEDS CONFIRMING. The figures below are the ones
+       the live site publishes in its diagram (12 / 23 / 0 / 18 / 7). That
+       same diagram's aria-label published a different split to screen
+       readers (12 / 16 / 11 / 13 / 8). Both total 60; they group the radio
+       differently. One of them is wrong and we do not know which, so this
+       has one set of figures, as text, read by everyone. ============ -->
+  <section class="sec sunk" id="latency">
     <div class="wrap">
-      <div class="shead" data-stagger>
-        <h2 class="t-section">What owners say</h2>
-        <p class="t-lede">Four reviews to collect. Each card names the pilot worth asking.</p>
+      <div class="shead shead-c" data-stagger>
+        <p class="t-eyebrow">Latency</p>
+        <h2 class="t-section">Where the sixty milliseconds goes</h2>
+        <p class="t-lede">Five stages in series, from the light hitting the sensor to the picture on your screen.</p>
       </div>
-      <div class="car" data-reveal>
-        <div class="car-track reviews" role="group" aria-label="Owner reviews">
-          <article class="car-card review">
-            <p class="review-tag">Placeholder &middot; Racing</p>
-            <blockquote class="review-q">Placeholder. Two or three sentences in the pilot&rsquo;s own words about how the link held through gates and under hard banking, and what they flew before this. Roughly this long.</blockquote>
-            <p class="review-who"><b>Reviewer name</b><span>What they race, where</span></p>
-          </article>
-          <article class="car-card review">
-            <p class="review-tag">Placeholder &middot; Commercial</p>
-            <blockquote class="review-q">Placeholder. A short one. Some reviews will be two lines, and the cards still have to line up.</blockquote>
-            <p class="review-who"><b>Reviewer name</b><span>What they shoot, where</span></p>
-          </article>
-          <article class="car-card review">
-            <p class="review-tag">Placeholder &middot; Integrator</p>
-            <blockquote class="review-q">Placeholder. The longest of the four, so the rail is tested at its worst: what they built on the Pro compute module, how long it took to get it flying, what they had to work around, and what they would tell someone starting the same job today.</blockquote>
-            <p class="review-who"><b>Reviewer name</b><span>What they build, where</span></p>
-          </article>
-          <article class="car-card review">
-            <p class="review-tag">Placeholder &middot; First unit</p>
-            <blockquote class="review-q">Placeholder. Setting both ends up from a phone, with no app and no laptop, and how long that actually took on the first try.</blockquote>
-            <p class="review-who"><b>Reviewer name</b><span>What they fly, where</span></p>
-          </article>
-        </div>
-        <div class="car-ui" hidden>
-          <div class="car-dots" aria-label="Review"></div>
-          <div class="car-arrows">
-            <button class="car-arr" type="button" data-dir="-1" aria-label="Previous reviews">&#8592;</button>
-            <button class="car-arr" type="button" data-dir="1" aria-label="Next reviews">&#8594;</button>
-          </div>
-        </div>
+
+      <div class="lat" data-reveal>
+        <ol class="lat-bar">
+          <li class="lat-seg" style="--ms:12">
+            <p class="lat-ms">12<span>MS</span></p>
+            <p class="lat-n">Sensor</p>
+            <p class="lat-d">Light becomes pixels, on the camera.</p>
+          </li>
+          <li class="lat-seg" style="--ms:23">
+            <p class="lat-ms">23<span>MS</span></p>
+            <p class="lat-n">Encode</p>
+            <p class="lat-d">The frame is compressed in the air unit.</p>
+          </li>
+          <li class="lat-air">
+            <span class="lat-air-rule" aria-hidden="true"></span>
+            <p class="lat-ms">0<span>MS</span></p>
+            <p class="lat-n">Air</p>
+            <span class="lat-air-rule" aria-hidden="true"></span>
+          </li>
+          <li class="lat-seg" style="--ms:18">
+            <p class="lat-ms">18<span>MS</span></p>
+            <p class="lat-n">Decode</p>
+            <p class="lat-d">The frame is rebuilt in the ground unit.</p>
+          </li>
+          <li class="lat-seg" style="--ms:7">
+            <p class="lat-ms">7<span>MS</span></p>
+            <p class="lat-n">Display</p>
+            <p class="lat-d">Out over HDMI to any screen.</p>
+          </li>
+        </ol>
+
+        <p class="lat-total"><b>60 ms</b>End to end, measured on the bench rather than summed from component datasheets. The 5.8&nbsp;GHz hop itself adds nothing you can measure; the time is in the silicon at each end.</p>
       </div>
     </div>
   </section>
+
+
 
   <section class="sec-lg close" id="contact">
     <div class="wrap" data-stagger>
@@ -576,8 +576,8 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261117c" defer></script>
-<script src="warg.js?v=20261117c"></script>
+<script src="site.js?v=20261125a" defer></script>
+<script src="warg.js?v=20261125a"></script>
 
 </body>
 </html>

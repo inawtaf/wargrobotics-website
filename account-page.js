@@ -51,6 +51,209 @@
   function stateName(code) { return states[code] || code; }
 
   // ---------------------------------------------------------------- one order (shared)
+
+  /* ---------------------------------------------------------- reviews
+     A buyer reviews what they bought once the order is delivered, one
+     review per item. The form is NOT on the order page: that page is
+     already six cards of things you might want, and a rating widget, a
+     text box and a photo picker sitting open among them made it a wall.
+     The order page carries one line per item and a button; the writing
+     happens in a dialog. Nothing is published from here without the team
+     seeing it, so the pill says "submitted" rather than pretending. */
+  var RATING_WORDS = { 1: 'Poor', 2: 'Not great', 3: 'Fine', 4: 'Good', 5: 'Excellent' };
+  var MAX_PHOTOS = 4;
+
+  var skuOf = function (i) { return i.sku || String(i.product_name || '').toLowerCase(); };
+
+  /* Photos go up as data URLs, so they are downscaled first: a phone photo
+     is several megabytes and none of that survives being looked at on a
+     product page. Longest edge 1200, JPEG, which lands around 150 KB. */
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      if (!/^image\//.test(file.type)) { reject(new Error('Only image files, please.')); return; }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('That file could not be read as an image.')); };
+      img.src = url;
+    });
+  }
+
+  // One dialog, built once and refilled, so neither page has to carry it.
+  var revDlg = null;
+  function reviewDialog() {
+    if (revDlg) return revDlg;
+    revDlg = document.createElement('dialog');
+    revDlg.className = 'sheet sheet-wide';
+    revDlg.id = 'rev-dialog';
+    revDlg.innerHTML =
+      '<form class="form rev-form" novalidate>' +
+        '<div class="sheet-head">' +
+          '<h2 class="field-legend" id="rev-h">Write a review</h2>' +
+          '<button class="sheet-x" type="button" data-close aria-label="Close">&times;</button>' +
+        '</div>' +
+        '<fieldset class="rev-rate"><legend class="order-k">Rating</legend></fieldset>' +
+        '<div class="field">' +
+          '<label for="rev-body">What you thought</label>' +
+          '<textarea id="rev-body" name="body" rows="5" maxlength="2000"></textarea>' +
+        '</div>' +
+        '<div class="rev-pf">' +
+          '<span class="order-k" id="rev-photos-k">Photos</span>' +
+          '<ul class="rev-photos" aria-labelledby="rev-photos-k"></ul>' +
+          '<label class="btn btn-line rev-add">' +
+            '<input type="file" accept="image/*" multiple>Add photos' +
+          '</label>' +
+        '</div>' +
+        '<p class="form-status" role="status" aria-live="polite"></p>' +
+        '<div class="form-foot"><button class="btn btn-solid" type="submit">Post review</button></div>' +
+      '</form>';
+    document.querySelector('main').appendChild(revDlg);
+    revDlg.querySelector('[data-close]').onclick = function () { revDlg.close(); };
+    return revDlg;
+  }
+
+  function openReview(order, item, existing, onSaved) {
+    var dlg = reviewDialog();
+    var form = dlg.querySelector('form');
+    var rate = dlg.querySelector('.rev-rate');
+    var body = dlg.querySelector('#rev-body');
+    var list = dlg.querySelector('.rev-photos');
+    var file = dlg.querySelector('.rev-add input');
+    var sku = skuOf(item);
+    var photos = (existing && existing.photos ? existing.photos.slice() : []);
+
+    dlg.querySelector('#rev-h').textContent = (existing ? 'Change your review of ' : 'Review ') + item.product_name;
+    F.clear(form);
+    body.value = existing ? (existing.body || '') : '';
+
+    // Rating. Picking 4 lights 1 to 4, so the control reads as an amount
+    // rather than five unrelated buttons, and needs no "1 poor, 5 good".
+    rate.innerHTML = '<legend class="order-k">Rating</legend>';
+    var dots = [];
+    function paint(n) { dots.forEach(function (d, idx) { d.classList.toggle('is-on', idx < n); }); }
+    [1, 2, 3, 4, 5].forEach(function (n) {
+      var lab = document.createElement('label');
+      lab.className = 'rev-dot';
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = 'rating'; inp.value = String(n); inp.required = true;
+      inp.setAttribute('aria-label', n + ' out of 5, ' + RATING_WORDS[n].toLowerCase());
+      if (existing && existing.rating === n) inp.checked = true;
+      inp.addEventListener('change', function () { paint(n); });
+      lab.appendChild(inp);
+      lab.appendChild(el('span', '', String(n)));
+      rate.appendChild(lab);
+      dots.push(lab);
+    });
+    paint(existing ? existing.rating : 0);
+
+    function drawPhotos() {
+      list.innerHTML = '';
+      photos.forEach(function (src, idx) {
+        var li = document.createElement('li');
+        li.className = 'rev-photo';
+        var img = document.createElement('img');
+        img.src = src; img.alt = '';
+        var x = document.createElement('button');
+        x.type = 'button'; x.className = 'rev-photo-x'; x.innerHTML = '&times;';
+        x.setAttribute('aria-label', 'Remove photo ' + (idx + 1));
+        x.onclick = function () { photos.splice(idx, 1); drawPhotos(); };
+        li.appendChild(img); li.appendChild(x);
+        list.appendChild(li);
+      });
+      file.parentNode.hidden = photos.length >= MAX_PHOTOS;
+    }
+    drawPhotos();
+
+    file.onchange = function () {
+      var picked = Array.prototype.slice.call(file.files, 0, MAX_PHOTOS - photos.length);
+      Promise.all(picked.map(shrink))
+        .then(function (urls) { photos = photos.concat(urls); drawPhotos(); })
+        .catch(function (err) { F.status(form, err.message); });
+      file.value = '';
+    };
+
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      F.clear(form);
+      var picked = form.querySelector('input[name="rating"]:checked');
+      if (!picked) { F.status(form, 'Choose a rating first.'); return; }
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      api('/account/orders/' + encodeURIComponent(order.order_number) + '/review',
+          { method: 'POST', body: { sku: sku, rating: Number(picked.value), body: body.value, photos: photos } })
+        .then(function (d) { dlg.close(); if (onSaved) onSaved(d.review); })
+        .catch(function (err) {
+          // Until the Worker has the endpoint, a 404 would otherwise surface
+          // as "check the highlighted fields", which blames the reader for
+          // something that is not switched on yet.
+          if (err.status === 404) F.status(form, 'Reviews are not switched on yet. Nothing was lost; try again later.');
+          else F.fail(form, err);
+        })
+        .then(function () { btn.disabled = false; });
+    };
+
+    dlg.showModal();
+  }
+
+  function reviewCard(o, reload) {
+    if (o.status !== 'delivered') return null;
+    var items = o.items || [];
+    if (!items.length) return null;
+    var existing = {};
+    (o.reviews || []).forEach(function (r) { existing[r.sku] = r; });
+
+    var card = el('div', 'ord-card');
+    card.appendChild(el('h2', 'field-legend', items.length === 1 ? 'Your review' : 'Your reviews'));
+
+    items.forEach(function (i) {
+      var sku = skuOf(i);
+      var have = existing[sku];
+      var row = el('div', 'rev-row');
+
+      if (ORDER_IMG[sku]) {
+        var th = document.createElement('img');
+        th.className = 'order-thumb'; th.src = ORDER_IMG[sku]; th.alt = '';
+        th.width = 56; th.height = 42; th.decoding = 'async';
+        row.appendChild(th);
+      }
+
+      var mid = el('div', 'rev-row-copy');
+      mid.appendChild(el('p', 'rev-prod', i.product_name));
+      if (have) {
+        var line = el('p', 'rev-sum');
+        var score = el('span', 'rev-score', String(have.rating));
+        score.appendChild(el('span', '', '/5'));
+        line.appendChild(score);
+        line.appendChild(el('span', 'rev-word', RATING_WORDS[have.rating] || ''));
+        line.appendChild(pill(have.status === 'published' ? 'published' : 'submitted'));
+        if (have.photos && have.photos.length) {
+          line.appendChild(el('span', 'rev-word', have.photos.length + (have.photos.length === 1 ? ' photo' : ' photos')));
+        }
+        mid.appendChild(line);
+        if (have.body) mid.appendChild(el('p', 'rev-body', have.body));
+      } else {
+        mid.appendChild(el('p', 'rev-sum rev-none', 'Not reviewed yet'));
+      }
+      row.appendChild(mid);
+
+      var btn = el('button', 'btn btn-line', have ? 'Change your review' : 'Write a review');
+      btn.type = 'button';
+      btn.onclick = function () { openReview(o, i, have, reload); };
+      row.appendChild(btn);
+
+      card.appendChild(row);
+    });
+    return card;
+  }
+
   /* The order page was one flat column: a status trail, then a run of
      headings with bare paragraphs under them. Nothing grouped, nothing to
      scan. Each group is now a card that names what it holds, the two columns
@@ -85,6 +288,15 @@
     itemsCard.appendChild(el('h2', 'field-legend', (o.items || []).length === 1 ? 'Your item' : 'Your items'));
     itemsCard.appendChild(orderItems(o, true));
     left.appendChild(itemsCard);
+
+    // ---- rate what arrived, once it has
+    var rev = reviewCard(o, function (saved) {
+      // Fold the new review into the order we already have and redraw, so
+      // the row updates without another round trip.
+      o.reviews = (o.reviews || []).filter(function (r) { return r.sku !== saved.sku; }).concat([saved]);
+      renderOrder(box, o, opts);
+    });
+    if (rev) left.appendChild(rev);
 
     // ---- where it is, once there is anything to say about it
     if (o.tracking_number) {
@@ -319,6 +531,13 @@
         acts.appendChild(view);
         if (o.tracking_url) { var tr = el('a', 'btn btn-line', 'Track'); tr.href = o.tracking_url; tr.target = '_blank'; tr.rel = 'noopener'; acts.appendChild(tr); }
         if (o.invoice_number) { var inv = el('a', 'btn btn-line', 'Invoice'); inv.href = '/api/account/orders/' + encodeURIComponent(o.order_number) + '/invoice'; acts.appendChild(inv); }
+        // Delivered and not yet reviewed: say so here, where they are
+        // looking at the order, rather than waiting to be asked by email.
+        if (o.status === 'delivered' && !(o.reviews || []).length) {
+          var rv = el('button', 'btn btn-line', 'Write a review'); rv.type = 'button';
+          rv.onclick = function () { openOrder(o.order_number); };
+          acts.appendChild(rv);
+        }
         c.appendChild(acts);
         box.appendChild(c);
       });

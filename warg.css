@@ -264,7 +264,8 @@ a{color:inherit;}
 .cut-ring::before,
 .btn-line:focus-visible::before,
 .car-arr:focus-visible::before,
-.btn-google:focus-visible::before{
+.btn-google:focus-visible::before,
+.rev-dot input:focus-visible + span::before{
   content:""; position:absolute; inset:0; pointer-events:none;
   background:var(--ring);
   clip-path:polygon(evenodd,
@@ -1761,8 +1762,137 @@ sup.fn a:hover{ text-decoration:underline; }
 [hidden]{ display:none !important; }
 
 .order-timeline{ list-style:none; margin:0; padding:0; display:grid; gap:var(--sp-3); }
-.order-timeline li{ display:grid; grid-template-columns:120px 1fr; gap:var(--sp-3); font-size:14px; line-height:1.5; }
+.order-timeline li{ display:grid; grid-template-columns:158px 1fr; gap:var(--sp-3); font-size:14px; line-height:1.5; }
 .order-timeline time{ color:var(--ink-3); font-size:13px; font-family:'IBM Plex Mono',ui-monospace,monospace; }
+
+/* ---------- owner reviews, written from the order ----------
+   The home page carried a rail of review cards nobody had written yet. The
+   reviews now come from the people who actually bought the thing: a
+   delivered order offers one review per item, and nothing is published from
+   here without the team seeing it.
+
+   The order page shows ONE LINE per item and a button. The form itself is a
+   dialog: the order page already stacks six cards of things you might want,
+   and a rating, a text box and a photo picker sitting open among them made
+   it a wall of controls. */
+.rev-row{ display:flex; align-items:center; gap:var(--sp-4); flex-wrap:wrap; }
+.rev-row + .rev-row{ margin-top:var(--sp-5); padding-top:var(--sp-5); border-top:1px solid var(--line-2); }
+.rev-row-copy{ flex:1; min-width:180px; }
+.rev-row > .btn{ flex:none; }
+.rev-prod{ margin:0; font-family:'Space Grotesk','Inter',sans-serif; font-weight:500; font-size:15.5px; color:var(--ink); }
+.rev-sum{ display:flex; align-items:center; gap:var(--sp-3); flex-wrap:wrap; margin:var(--sp-2) 0 0; }
+.rev-none{ font-size:13.5px; color:var(--ink-3); }
+.rev-score{
+  font-family:'IBM Plex Mono',ui-monospace,monospace; font-weight:500; font-size:19px;
+  line-height:1; color:var(--accent-700); font-variant-numeric:tabular-nums;
+}
+.rev-score span{ font-size:0.6em; color:var(--ink-3); }
+.rev-word{ font-size:13px; color:var(--ink-2); }
+.rev-body{ margin:var(--sp-2) 0 0; font-size:14px; line-height:1.6; color:var(--ink-3); }
+
+/* The dialog. Wider than the password sheet: it holds a photo grid. */
+.sheet-wide{ max-width:min(560px, calc(100vw - 32px)); }
+.rev-form{ display:grid; gap:var(--sp-5); }
+.rev-rate{ border:0; margin:0; padding:0; min-width:0; display:flex; align-items:center; gap:var(--sp-2); flex-wrap:wrap; }
+.rev-rate legend{ float:left; width:100%; padding:0; margin:0 0 var(--sp-3); }
+.rev-dot{ cursor:pointer; }
+.rev-dot input{ position:absolute; opacity:0; width:1px; height:1px; }
+.rev-dot span{
+  position:relative; display:grid; place-items:center; width:48px; height:48px;
+  background:var(--s-sunk); box-shadow:inset 0 0 0 1px var(--line-2); clip-path:var(--clip-sm);
+  font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:15px; color:var(--ink-2);
+  transition:background 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
+  --bev:8px; --ring:var(--accent-700); --ring-w:2px;
+}
+/* Picking 4 lights 1 to 4. The control then reads as an amount, which is
+   what a rating is, and the scale needs no "1 poor, 5 excellent" caption. */
+.rev-dot.is-on span{ background:var(--accent-700); color:#FFFFFF; box-shadow:inset 0 0 0 1px var(--accent-700); }
+.rev-rate:hover .rev-dot:not(.is-on) span{ background:var(--accent-100); color:var(--accent-900); }
+
+/* Photos. */
+.rev-photos{ list-style:none; margin:0; padding:0; display:flex; gap:var(--sp-3); flex-wrap:wrap; }
+.rev-photos:empty{ display:none; }
+.rev-photo{ position:relative; width:84px; height:84px; }
+.rev-photo img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  background:var(--s-sunk); box-shadow:inset 0 0 0 1px var(--line-2); clip-path:var(--clip-sm);
+}
+.rev-photo-x{
+  position:absolute; top:-6px; right:-6px; width:24px; height:24px;
+  appearance:none; border:0; cursor:pointer; padding:0; line-height:1; font-size:15px;
+  background:var(--near-black); color:var(--paper); clip-path:var(--clip-sm);
+}
+.rev-photo-x:hover{ background:var(--accent-700); }
+/* Not a .field: that rule makes every label a full-width form label, and
+   the Add photos button stretched the width of the dialog. */
+.rev-pf{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--sp-3); }
+.rev-add{ margin:0; width:auto; }
+.rev-add input{ position:absolute; opacity:0; width:1px; height:1px; }
+
+/* ---------- latency breakdown ----------
+   The old version drew the five stages on an isometric sketch of the
+   hardware with the figures listed underneath, so nothing on screen showed
+   their relative size: the whole question is "where does it go" and the
+   drawing answered "somewhere in here". The bar IS the sixty milliseconds,
+   divided by where it is spent. The over-the-air hop is a gap rather than a
+   segment, because it is the one stage that costs nothing, and a zero-width
+   segment cannot say that.
+
+   The figures live in the markup as text, once. The old SVG carried one set
+   in <text> and a DIFFERENT set in its aria-label, so sighted and screen
+   reader users were told different things. */
+.lat{ max-width:900px; margin-inline:auto; }
+.lat-bar{ list-style:none; margin:0 0 var(--sp-6); padding:0; display:flex; align-items:stretch; gap:var(--sp-2); }
+.lat-seg{
+  flex:var(--ms) 1 0; min-width:0;
+  background:var(--accent-100); color:var(--accent-900);
+  clip-path:var(--clip-sm); padding:var(--sp-4) var(--sp-3);
+  display:flex; flex-direction:column; justify-content:flex-end; gap:var(--sp-2);
+  min-height:118px;
+}
+.lat-ms{
+  margin:0; font-family:'IBM Plex Mono',ui-monospace,monospace; font-weight:500;
+  font-size:clamp(18px,2.4vw,27px); line-height:1; letter-spacing:-0.02em;
+  font-variant-numeric:tabular-nums; color:var(--accent-700);
+}
+.lat-ms span{ font-size:0.46em; letter-spacing:0.06em; margin-left:0.18em; }
+.lat-n{
+  margin:0; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:10px;
+  font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-900);
+}
+.lat-d{ margin:0; font-size:12px; line-height:1.45; color:var(--accent-900); opacity:0.78; }
+/* The air hop: a crossing, not a cost. */
+.lat-air{
+  flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:var(--sp-2); padding:0 var(--sp-2); text-align:center;
+}
+.lat-air-rule{ flex:1; width:1px; background:repeating-linear-gradient(to bottom,var(--line-3) 0 4px,transparent 4px 8px); }
+.lat-air .lat-ms{ font-size:15px; color:var(--ink-3); }
+.lat-air .lat-n{ color:var(--ink-3); }
+.lat-total{
+  margin:0; text-align:center; font-size:14.5px; line-height:1.6; color:var(--ink-2);
+}
+.lat-total b{
+  display:block; font-family:'IBM Plex Mono',ui-monospace,monospace; font-weight:500;
+  font-size:clamp(30px,5vw,46px); line-height:1; letter-spacing:-0.03em;
+  color:var(--ink); margin-bottom:var(--sp-3);
+}
+@media (max-width:720px){
+  /* Stacked, because four proportional columns on a phone are four slivers.
+     The bar keeps its meaning by making HEIGHT the measure instead: the
+     block grows with the stage, so encode is still visibly the expensive
+     one without reading a single number. */
+  .lat-bar{ flex-direction:column; }
+  .lat-seg{
+    flex:none; min-height:calc(var(--sp-8) + var(--ms) * 1.6px);
+    flex-direction:row; align-items:baseline; justify-content:flex-start;
+    gap:var(--sp-3) var(--sp-4); flex-wrap:wrap; align-content:center;
+  }
+  .lat-seg .lat-ms{ min-width:58px; }
+  .lat-d{ flex-basis:100%; }
+  .lat-air{ flex-direction:row; padding:var(--sp-2) var(--sp-3); gap:var(--sp-3); }
+  .lat-air-rule{ width:auto; height:1px; flex:1; background:repeating-linear-gradient(to right,var(--line-3) 0 4px,transparent 4px 8px); }
+}
 
 /* ---------- order detail ----------
    The page was one flat column: a status trail, then headings with bare
@@ -1827,7 +1957,6 @@ sup.fn a:hover{ text-decoration:underline; }
 .coupon-row input{ flex:1; min-width:0; font:inherit; font-family:'IBM Plex Mono',monospace; letter-spacing:.06em; padding:var(--sp-2) var(--sp-3); border:1px solid var(--line-2); background:#fff; }
 .coupon-row .btn{ height:44px; padding:0 var(--sp-4); }
 .coupon-msg{ margin:var(--sp-2) 0 0; font-size:12.5px; line-height:1.5; color:var(--ink-2); }
-.review{ scroll-margin-top:70px; }
 
 /* policy pages */
 .legal-updated{ margin:var(--sp-3) 0 0; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
@@ -1885,31 +2014,6 @@ mark.fill{ background:#ffe08a; color:#5a3d00; padding:0 var(--sp-1); }
    page was a small mono text link and went unnoticed. */
 .prod-cta{ display:grid; gap:var(--sp-2); }
 
-/* Owner reviews. The card is final; the copy in it is not — see `.review-tag`. */
-.review{ background:var(--s-raised); display:flex; flex-direction:column; }
-/* Amber, because amber means unverified here. This line is the only thing
-   stopping a placeholder reading as a real customer saying a real thing —
-   it goes in the same commit as the quote that replaces it. */
-.review-tag{
-  margin:0; padding:clamp(var(--sp-4),2.2vw,var(--sp-6)) clamp(var(--sp-5),2.6vw,var(--sp-7)) 0;
-  font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:10px; font-weight:500;
-  letter-spacing:0.12em; text-transform:uppercase; color:var(--amber-700);
-}
-.review-tag + .review-q{ padding-top:var(--sp-3); }
-/* The quote grows and the attribution rides at the foot, so four quotes of
-   four different lengths still line their names up. `margin-top:auto` on the
-   attribution did not do it here; `.feat-body .car-more` is the pattern that
-   works in these cards, and it grows the block above instead. */
-.review-q{
-  flex:1; margin:0; padding:clamp(var(--sp-5),2.6vw,var(--sp-7)) clamp(var(--sp-5),2.6vw,var(--sp-7)) 0;
-  font-family:'Space Grotesk','Inter',sans-serif; font-weight:500;
-  font-size:clamp(17px,1.8vw,20px); line-height:1.45; color:var(--ink); text-wrap:pretty;
-}
-.review-who{
-  margin:0; padding:var(--sp-4) clamp(var(--sp-5),2.6vw,var(--sp-7)) clamp(var(--sp-5),2.6vw,var(--sp-7));
-  font-size:13px; line-height:1.5; color:var(--ink-3);
-}
-.review-who b{ display:block; font-weight:500; color:var(--ink-2); }
 
 /* The product hero has to clear the fold. Its own padding was a full section's
    worth at both ends while the copy column already runs long. */
