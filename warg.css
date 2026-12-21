@@ -2061,3 +2061,21 @@ mark.fill{ background:#ffe08a; color:#5a3d00; padding:0 var(--sp-1); }
 .gst-status.ok{ color:#1F7A3A; }
 .gst-status.bad{ color:var(--amber-700); }
 input[readonly]{ background:var(--s-sunk); color:var(--ink-2); }
+
+/* ---------- feature lists from the Dec 2026 brochures (product pages) ----------
+   A boxed list like the brochure's: heading, sentence, and a mono line of the
+   numbers that back it. Two columns on wide screens, one on phones. */
+.fl{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line-2); border:1px solid var(--line-2); }
+.fl-item{ background:var(--s-base); padding:clamp(var(--sp-5),2.6vw,var(--sp-7)); }
+.sunk .fl-item{ background:var(--s-raised); }
+.fl-item h3{ font-family:'Space Grotesk','Inter',sans-serif; font-weight:500; font-size:clamp(17px,1.8vw,20px); letter-spacing:-0.006em; margin:0 0 var(--sp-2); }
+.fl-item p{ margin:0; font-size:14.5px; line-height:1.6; color:var(--ink-2); max-width:60ch; }
+.fl-item .fl-meta{ margin-top:var(--sp-3); font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.02em; color:var(--ink-3); }
+.fl-item .fl-n{ font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:500; color:var(--accent-700); margin:0 0 var(--sp-2); }
+.fl-next{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.pro-sub{ margin:clamp(var(--sp-8),4vw,var(--sp-10)) 0 var(--sp-4); }
+.pro-platform{ margin-top:clamp(var(--sp-7),3.4vw,var(--sp-9)); max-width:560px; }
+.pro-platform h4{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:500; letter-spacing:0.13em; text-transform:uppercase; margin:0 0 var(--sp-2); }
+.spec-group h4 + dl + h4, .spec-group dl + h4{ margin-top:var(--sp-7); }
+.spec-note{ margin-top:var(--sp-6); color:var(--ink-3); }
+@media (max-width:860px){ .fl, .fl-next{ grid-template-columns:1fr; } }

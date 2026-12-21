@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="analytics.js?v=20261125a"></script>
 <title>Warg Robotics</title>
-<meta name="description" content="High resolution FPV cameras. Digital video at 60 ms glass to glass, recorded onboard while it streams, out to any HDMI screen.">
+<meta name="description" content="High resolution FPV cameras. Digital video at 30 ms glass to glass, RC control on the same link, every flight recorded on board, out to any HDMI screen.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Warg Robotics">
 <meta property="og:title" content="Warg Robotics">
-<meta property="og:description" content="High resolution FPV cameras. Digital video at 60 ms glass to glass, recorded onboard while it streams, out to any HDMI screen.">
+<meta property="og:description" content="High resolution FPV cameras. Digital video at 30 ms glass to glass, RC control on the same link, every flight recorded on board, out to any HDMI screen.">
 <meta property="og:image" content="https://wargrobotics.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,10 +21,10 @@
 <link rel="canonical" href="https://wargrobotics.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Warg Robotics">
-<meta name="twitter:description" content="High resolution FPV cameras. Digital video at 60 ms glass to glass, recorded onboard while it streams, out to any HDMI screen.">
+<meta name="twitter:description" content="High resolution FPV cameras. Digital video at 30 ms glass to glass, RC control on the same link, every flight recorded on board, out to any HDMI screen.">
 <meta name="twitter:image" content="https://wargrobotics.com/img/og.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="warg.css?v=20261125a">
+<link rel="stylesheet" href="warg.css?v=20261221a">
 </head>
 <body>
 
@@ -103,7 +103,7 @@
     <nav aria-label="Page sections">
       <a href="#features">Features</a>
       <a href="#latency">Latency</a>
-      <a href="#web-app">Web app</a>
+      <a href="#hangar">Hangar</a>
     </nav>
     <a class="btn btn-solid" href="#products">See the cameras</a>
   </div>
@@ -131,12 +131,12 @@
            "Companion computer" is the one that does. Top-aligned labels keep
            the row reading straight whatever the value underneath does. -->
       <div class="figures" data-stagger>
-        <div class="fig-cell"><p class="k">Glass to glass</p><div class="v">60<span>ms</span></div></div>
+        <div class="fig-cell"><p class="k">Glass to glass</p><div class="v">30<span>ms</span></div></div>
         <div class="fig-cell"><p class="k">Record and live</p><div class="v">1080p</div></div>
         <div class="fig-cell"><p class="k">Range</p><div class="v">5<span>km</span></div></div>
         <div class="fig-cell"><p class="k">Isolated from flight-critical systems</p><div class="v">Companion computer</div></div>
         <div class="fig-cell"><p class="k">Out to any screen</p><div class="v">HDMI</div></div>
-        <div class="fig-cell"><p class="k">ArduPilot, PX4, INAV</p><div class="v">MAVLink</div></div>
+        <div class="fig-cell"><p class="k">Betaflight, INAV, ArduPilot, PX4</p><div class="v">Any flight controller</div></div>
       </div>
     </div>
   </section>
@@ -164,8 +164,8 @@
                 <h3>Ghost</h3>
                 <p class="prod-rider">Jon</p>
               </div>
-              <p class="prod-line">720p60 &middot; 8&nbsp;GB onboard</p>
-              <p class="prod-note">Air unit and ground unit, set up from your phone. Digital video at 60&nbsp;ms glass to glass, recorded onboard while it streams.</p>
+              <p class="prod-line">720p90 &middot; 32&nbsp;GB onboard</p>
+              <p class="prod-note">Streams, controls, records and logs every flight, and arrives ready to fly. Digital video at 30&nbsp;ms glass to glass.</p>
               <div class="prod-price">
                 <div class="prod-strike" data-coupon-only>
                   <p class="prod-was">&#8377;29,999</p>
@@ -184,13 +184,12 @@
                 <h3>Ghost Pro</h3>
                 <p class="prod-rider">Compute module</p>
               </div>
-              <p class="prod-line">ARM 64 &middot; 2&ndash;8&nbsp;GB RAM &middot; SDK</p>
-              <p class="prod-note">The whole of Ghost, with a Linux compute module on top of it. Your own code runs on the aircraft, on the full-rate frame, isolated from anything flight-critical.</p>
+              <p class="prod-line">ARM 64 &middot; Linux &middot; 2&ndash;8&nbsp;GB RAM</p>
+              <p class="prod-note">The same camera and the same link as Ghost, with a Linux processor on board. Memory and storage are chosen separately from the camera.</p>
               <div class="prod-price">
                 <p class="prod-tba">Priced on the configuration</p>
               </div>
-              <p class="prod-terms">Quoted, not listed</p>
-              <p class="soon-note">Launching soon</p>
+              <p class="prod-terms">Built to order</p>
               <div class="prod-cta">
                 <a class="btn btn-solid prod-go" href="/ghost?variant=pro">Learn more</a>
               </div>
@@ -212,8 +211,8 @@
                 <h3>Greywind</h3>
                 <p class="prod-rider">Robb</p>
               </div>
-              <p class="prod-line">1080p30 / 720p60 &middot; 16&nbsp;GB onboard</p>
-              <p class="prod-note">The same link and the same setup as Ghost, with the detail of a 1080p frame when you want it.</p>
+              <p class="prod-line">1080p60 / 720p90 &middot; 32&nbsp;GB onboard</p>
+              <p class="prod-note">The same link, controls, recording and Hangar app as Ghost. It differs in video mode: 1080p at 60 fps.</p>
               <div class="prod-price">
                 <div class="prod-strike" data-coupon-only>
                   <p class="prod-was">&#8377;35,999</p>
@@ -232,32 +231,15 @@
                 <h3>Greywind Pro</h3>
                 <p class="prod-rider">Compute module</p>
               </div>
-              <p class="prod-line">ARM 64 &middot; 2&ndash;8&nbsp;GB RAM &middot; SDK</p>
-              <p class="prod-note">The whole of Greywind, with the same Linux compute module on top of it. One airframe, one power feed, your code beside the camera.</p>
+              <p class="prod-line">ARM 64 &middot; Linux &middot; 2&ndash;8&nbsp;GB RAM</p>
+              <p class="prod-note">The same camera and the same link as Greywind, with a Linux processor on board. Memory and storage are chosen separately from the camera.</p>
               <div class="prod-price">
                 <p class="prod-tba">Priced on the configuration</p>
               </div>
-              <p class="prod-terms">Quoted, not listed</p>
-              <p class="soon-note">Launching soon</p>
+              <p class="prod-terms">Built to order</p>
               <div class="prod-cta">
                 <a class="btn btn-solid prod-go" href="/greywind?variant=pro">Learn more</a>
               </div>
-            </div>
-          </div>
-        </article>
-        <article class="prod prod-soon car-card">
-          <div class="prod-shot">
-            <img src="img/card-raven.webp" alt="Warg Raven air unit" width="1600" height="1200">
-            <span class="prod-flag flag-soon">Launching soon</span>
-          </div>
-          <div class="prod-body">
-            <div class="prod-face">
-              <div class="prod-name">
-                <h3>Raven</h3>
-                <p class="prod-rider">Bran</p>
-              </div>
-              <p class="prod-note">The third camera in the line. Specification and price to follow.</p>
-              <p class="soon-note">Launching soon</p>
             </div>
           </div>
         </article>
@@ -365,19 +347,20 @@
         <p class="pop-body">Digital from the sensor to the screen, with no analogue stage anywhere in the path. Picture quality is what separates the units in the range; everything else about them is deliberately the same.</p>
         <dl class="pop-pts">
             <div><dt>HD digital</dt><dd>No analogue stage, so no static, no rolling interference and no slow fade at the edge of range.</dd></div>
-            <div><dt>60 ms glass to glass</dt><dd>Measured end to end on the bench rather than summed from component datasheets.</dd></div>
-            <div><dt>Frame rate where it counts</dt><dd>720p at 60 fps on Ghost for fast flying, 1080p at 30 fps on Greywind for detail, with 720p60 available on it too.</dd></div>
+            <div><dt>30 ms glass to glass</dt><dd>Measured end to end on the bench rather than summed from datasheets.</dd></div>
+            <div><dt>Frame rate where it counts</dt><dd>720p at 90 fps on Ghost for fast flying, 1080p at 60 fps on Greywind for detail, with 720p at 90 fps on it too.</dd></div>
             <div><dt>Long range transmission</dt><dd>Up to 5&nbsp;km between the air unit and the ground unit.</dd></div>
         </dl>
       </div>
       <div class="pop" id="pop2" role="dialog" aria-labelledby="pop2-h" hidden>
         <button class="pop-x" type="button" aria-label="Close">&times;</button>
         <h3 id="pop2-h">Ready to go</h3>
-        <p class="pop-body">No soldering, no firmware rabbit hole, no forum thread at midnight. The module arrives bound and configured, and everything you change afterwards you change from your phone&rsquo;s browser.</p>
+        <p class="pop-body">No soldering, no firmware rabbit hole, no forum thread at midnight. The module arrives bound and configured, and everything you change afterwards you change in the Warg Hangar app on your phone.</p>
         <dl class="pop-pts">
             <div><dt>Plug and play</dt><dd>One cable to power and four bolts to mount. Nothing to flash before you get a picture.</dd></div>
             <div><dt>Five minute setup</dt><dd>Box to first frame in about five minutes, including binding the ground unit.</dd></div>
-            <div><dt>Set up from your phone</dt><dd>Channel, power, video mode and recording from a web page on the ground unit&rsquo;s own Wi-Fi. No app to install. Updates arrive over the air.</dd></div>
+            <div><dt>Every feature tuned in Hangar</dt><dd>Resolution, frame rate, link, on-screen display, controls and recording. Software updates for the whole system arrive through the Hangar app.</dd></div>
+            <div><dt>RC controls on the same link</dt><dd>Plug a radio transmitter or a gamepad into the ground unit&rsquo;s USB port. Your stick commands travel over the Warg link alongside the video.</dd></div>
         </dl>
       </div>
       <div class="pop" id="pop4" role="dialog" aria-labelledby="pop4-h" hidden>
@@ -392,11 +375,11 @@
       <div class="pop" id="popR" role="dialog" aria-labelledby="popR-h" hidden>
         <button class="pop-x" type="button" aria-label="Close">&times;</button>
         <h3 id="popR-h">Record while you fly</h3>
-        <p class="pop-body">The module records to its own storage at the same time as it streams to your screen. You are not choosing between seeing the flight and keeping it, and the recording is saved on the air unit at the same quality as the live stream.</p>
+        <p class="pop-body">The module records to its own storage at the same time as it streams to your screen. You are not choosing between seeing the flight and keeping it, and video is written at full rate, before anything is compressed for the link, together with the flight data and telemetry.</p>
         <dl class="pop-pts">
             <div><dt>Live and record together</dt><dd>Both run at once. Link going down does not take the recording with it.</dd></div>
-            <div><dt>Onboard storage</dt><dd>8&nbsp;GB on Ghost, 16&nbsp;GB on Greywind. No card to buy, lose or forget.</dd></div>
-            <div><dt>Download over Wi-Fi</dt><dd>Open the ground unit&rsquo;s page on your phone or computer and download the files as MP4. No card reader and no app in the middle.</dd></div>
+            <div><dt>Onboard storage</dt><dd>32&nbsp;GB on the aircraft, on Ghost and Greywind. No card to buy, lose or forget.</dd></div>
+            <div><dt>Every flight logged</dt><dd>Flight data and telemetry are recorded with the video. Copy the files off over USB.</dd></div>
         </dl>
       </div>
       <div class="pop" id="pop3" role="dialog" aria-labelledby="pop3-h" hidden>
@@ -407,6 +390,7 @@
             <div><dt>All sizes</dt><dd>Small enough for a 2 inch freestyle build, unchanged on anything larger.</dd></div>
             <div><dt>All wing types</dt><dd>Quads, fixed wing and VTOL. Ground vehicles and fixed surveillance rigs take the same module.</dd></div>
             <div><dt>Retrofit or new build</dt><dd>Upgrade an existing drone without replacing it, or design the module into a build from the start.</dd></div>
+            <div><dt>Any flight controller</dt><dd>Betaflight, INAV, ArduPilot and PX4. Its telemetry feeds the on-screen display, the onboard recording and the Hangar app.</dd></div>
         </dl>
       </div>
   </section>
@@ -415,24 +399,24 @@
        Named units, not a configurator. The card carries a name, one line
        of specification and a price; everything else is on the unit's own
        page. ==================================================== -->
-  <!-- ============ ground station web app ============ -->
-  <section class="sec" id="web-app">
+  <!-- ============ Warg Hangar ============ -->
+  <section class="sec" id="hangar">
     <div class="wrap">
       <div class="shead" data-stagger>
-        <p class="t-eyebrow">Ground station web app &middot; included with every unit</p>
-        <h2 class="t-section">Your whole FPV link, in your phone&rsquo;s browser.</h2>
-        <p class="t-lede">Join the ground unit&rsquo;s Wi-Fi, open one page, and see, set and record everything: link health, the on-screen display, camera and radio settings, recordings and updates. No app to install.</p>
+        <p class="t-eyebrow">Warg Hangar &middot; included with every unit</p>
+        <h2 class="t-section">Hangar, your mobile ground station.</h2>
+        <p class="t-lede">The Warg Hangar app turns your phone into the ground station: live view, your flights, settings, and software updates for the whole system. For iPhone and Android.</p>
       </div>
       <figure class="gsa-hero" data-reveal>
-        <img src="img/gs-hero.webp" alt="The live video with its on-screen display on an HDMI screen, beside the web app's Home tab on a phone" width="1400" height="1057" loading="lazy">
+        <img src="img/gs-hero.webp" alt="The live video with its on-screen display on an HDMI screen, beside Warg Hangar's Home tab on a phone" width="1400" height="1057" loading="lazy">
       </figure>
       <div class="gsa-pillars gsa-pillars-tight" data-stagger>
-        <div><p class="gsa-n">01 &middot; Watch</p><p>Link health, video and flight data, live, with every drop explained.</p></div>
-        <div><p class="gsa-n">02 &middot; Tune</p><p>Camera, radio, OSD and telemetry for both units, from one page.</p></div>
-        <div><p class="gsa-n">03 &middot; Keep</p><p>Record on the drone in live quality, download to your phone over Wi-Fi.</p></div>
+        <div><p class="gsa-n">01 &middot; Watch</p><p>Live view, link health and flight data, with every drop explained.</p></div>
+        <div><p class="gsa-n">02 &middot; Tune</p><p>Resolution, frame rate, link, on-screen display, controls and recording.</p></div>
+        <div><p class="gsa-n">03 &middot; Keep</p><p>Your flights, with software updates for the whole system.</p></div>
       </div>
       <div class="gsa-cta">
-        <a class="btn btn-solid" href="/web-app">See what the web app does</a>
+        <a class="btn btn-solid" href="/web-app">See what Hangar does</a>
         <a class="btn btn-line" href="/web-app#osd">The on-screen display</a>
       </div>
     </div>
@@ -440,33 +424,25 @@
 
 
   <!-- ============ the signal path ============
-       The sixty milliseconds, drawn as the thing itself: a bar divided by
-       where the time is spent. The over-the-air hop is a gap rather than a
-       segment, because it is the one stage that costs nothing.
-
-       THE PER-STAGE SPLIT NEEDS CONFIRMING. The figures below are the ones
-       the live site publishes in its diagram (12 / 23 / 0 / 18 / 7). That
-       same diagram's aria-label published a different split to screen
-       readers (12 / 16 / 11 / 13 / 8). Both total 60; they group the radio
-       differently. One of them is wrong and we do not know which, so this
-       has one set of figures, as text, read by everyone. ============ -->
+       30 ms glass to glass (Dec 2026 brochures). The per-stage split is not
+       published yet, so the bar shows the five stages without times and
+       equal widths; put --ms and a .lat-ms back on each stage when the
+       measured split is known. ======================================= -->
   <section class="sec sunk" id="latency">
     <div class="wrap">
       <div class="shead shead-c" data-stagger>
         <p class="t-eyebrow">Latency</p>
-        <h2 class="t-section">Where the sixty milliseconds goes</h2>
+        <h2 class="t-section">Thirty milliseconds, glass to glass</h2>
         <p class="t-lede">Five stages in series, from the light hitting the sensor to the picture on your screen.</p>
       </div>
 
       <div class="lat" data-reveal>
         <ol class="lat-bar">
-          <li class="lat-seg" style="--ms:12">
-            <p class="lat-ms">12<span>MS</span></p>
+          <li class="lat-seg" style="--ms:1">
             <p class="lat-n">Sensor</p>
             <p class="lat-d">Light becomes pixels, on the camera.</p>
           </li>
-          <li class="lat-seg" style="--ms:23">
-            <p class="lat-ms">23<span>MS</span></p>
+          <li class="lat-seg" style="--ms:1">
             <p class="lat-n">Encode</p>
             <p class="lat-d">The frame is compressed in the air unit.</p>
           </li>
@@ -476,19 +452,17 @@
             <p class="lat-n">Air</p>
             <span class="lat-air-rule" aria-hidden="true"></span>
           </li>
-          <li class="lat-seg" style="--ms:18">
-            <p class="lat-ms">18<span>MS</span></p>
+          <li class="lat-seg" style="--ms:1">
             <p class="lat-n">Decode</p>
             <p class="lat-d">The frame is rebuilt in the ground unit.</p>
           </li>
-          <li class="lat-seg" style="--ms:7">
-            <p class="lat-ms">7<span>MS</span></p>
+          <li class="lat-seg" style="--ms:1">
             <p class="lat-n">Display</p>
             <p class="lat-d">Out over HDMI to any screen.</p>
           </li>
         </ol>
 
-        <p class="lat-total"><b>60 ms</b>End to end, measured on the bench rather than summed from component datasheets. The 5.8&nbsp;GHz hop itself adds nothing you can measure; the time is in the silicon at each end.</p>
+        <p class="lat-total"><b>30 ms</b>End to end, measured on the bench rather than summed from datasheets. The 5.8&nbsp;GHz hop itself adds nothing you can measure; the time is in the silicon at each end.</p>
       </div>
     </div>
   </section>
@@ -513,15 +487,15 @@
     <div class="wrap">
       <h2 id="dl-h" class="t-eyebrow">Brochures</h2>
       <div class="dl" data-stagger>
-        <a class="dl-item" href="print/warg-brochure-b2c.pdf?v=20261102c" download>
+        <a class="dl-item" href="print/warg-brochure-b2c.pdf?v=20261221a" download>
           <span class="dl-nm">The cameras</span>
-          <span class="dl-sub">For pilots and hobbyists. The three units, what each one gives you, how it sets up and what it costs.</span>
-          <span class="dl-meta">PDF &middot; A5 &middot; 12 pages</span>
+          <span class="dl-sub">For pilots and hobbyists. Ghost and Greywind: features in the air and on the ground, what&rsquo;s coming next, the range and detailed specs.</span>
+          <span class="dl-meta">PDF &middot; A5 &middot; 6 pages</span>
         </a>
-        <a class="dl-item" href="print/warg-brochure-b2b.pdf?v=20261102c" download>
+        <a class="dl-item" href="print/warg-brochure-b2b.pdf?v=20261221a" download>
           <span class="dl-nm">A camera you can build on</span>
-          <span class="dl-sub">For integrators and businesses. The link, how it plugs into your stack, and the compute module.</span>
-          <span class="dl-meta">PDF &middot; A5 &middot; 12 pages</span>
+          <span class="dl-sub">For integrators and businesses. The camera, the compute you can add as a Pro, and detailed specs.</span>
+          <span class="dl-meta">PDF &middot; A5 &middot; 8 pages</span>
         </a>
       </div>
     </div>

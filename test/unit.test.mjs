@@ -459,50 +459,64 @@ test('compliance: seller details in every footer; product pages carry the Legal 
   assert.match(read('warranty.html'), /6 months from the date of delivery/); assert.match(read('warranty.html'), /Unauthorised repair/); assert.match(read('warranty.html'), /RMA/);
 });
 
-test('pre-booking closed: header button goes to the products, Raven and Pro say Launching soon, /prebook forwards to the products', () => {
+test('pre-booking closed: header button goes to the products; two Wargs on sale; Pro is built to order; /prebook forwards to the products', () => {
   const root = new URL('../', import.meta.url);
   const read = f => readFileSync(new URL(f, root), 'utf8');
   for (const f of readdirSync(root).filter(n => n.endsWith('.html') && n !== 'prebook.html')) {
     const html = read(f);
     assert.doesNotMatch(html, /pre-?book/i, f + ' still mentions pre-booking');
     assert.doesNotMatch(html, /href="\/?prebook/, f + ' still links to /prebook');
+    assert.doesNotMatch(html, /Raven/, f + ' still shows Raven (the range is two Wargs)');
     const nav = html.match(/<a class="btn btn-solid nav-buy" href="([^"]+)">([^<]+)<\/a>/);
     if (nav) assert.deepEqual([nav[1].replace('index.html', '').replace(/^\//, ''), nav[2]], ['#products', 'See the cameras'], f);
   }
   const index = read('index.html');
-  const raven = index.slice(index.indexOf('card-raven'), index.indexOf('</article>', index.indexOf('card-raven')));
-  assert.match(raven, /flag-soon">Launching soon</);
-  assert.match(raven, /<p class="soon-note">Launching soon<\/p>/);
-  assert.doesNotMatch(raven, /class="btn/, 'Raven has no button');
   assert.equal((index.match(/flag-live">Available now</g) || []).length, 2, 'Ghost and Greywind are available');
+  assert.equal((index.match(/<p class="prod-terms">Built to order<\/p>/g) || []).length, 2, 'both Pro cards say built to order');
   for (const f of ['ghost.html', 'greywind.html']) {
     const html = read(f);
     assert.match(html, /href="\/cart\?add=(ghost|greywind)">Buy/, f + ' can still be bought');
-    assert.ok((html.match(/<p class="soon-note">Launching soon<\/p>/g) || []).length >= 2, f + ': Pro shows Launching soon');
+    assert.match(html, /Pro units are built to order against a configuration/, f + ': Pro is built to order');
   }
   assert.match(read('prebook.html'), /url=\/#products/);
 });
 
-test('site matches the datasheet: 720p60, 8 MP IMX219, setup in the browser, downloads over Wi-Fi', () => {
+test('site matches the Dec 2026 brochures: 30 ms, 720p90 / 1080p60, 12 MP 1/2.43 inch, 32 GB, Warg Hangar app, USB', () => {
   const root = new URL('../', import.meta.url);
-  for (const f of ['index.html', 'ghost.html', 'greywind.html', 'support.html']) {
-    const html = readFileSync(new URL(f, root), 'utf8');
-    for (const bad of [/720p ?90/i, /90 ?fps/i, /ninety/i, /Android/, /\bUSB\b/, /2 MP\b/, /Betaflight/, /through the app/, /Mobile app/])
+  const read = f => readFileSync(new URL(f, root), 'utf8');
+  for (const f of ['index.html', 'ghost.html', 'greywind.html', 'web-app.html', 'support.html']) {
+    const html = read(f);
+    for (const bad of [/\b60 ?ms\b/i, /sixty/i, /720p ?60/i, /1080p ?30/i, /8 MP\b/, /IMX219/, /1\/4 inch/, /140 deg/, /8&nbsp;GB onboard|16&nbsp;GB onboard/, /web app/i, /no app to install/i, /phone&rsquo;s browser/, /over Wi-Fi/])
       assert.doesNotMatch(html, bad, f + ' still says ' + bad);
   }
-  assert.match(PRODUCTS.ghost.line, /720p60/);
-  assert.match(PRODUCTS.greywind.line, /720p60/);
-  const idx = readFileSync(new URL('index.html', root), 'utf8');
-  assert.equal((idx.match(/PDF &middot; A5 &middot; 12 pages/g) || []).length, 2);
+  for (const f of ['ghost.html', 'greywind.html']) {
+    const html = read(f);
+    for (const re of [/Latency, glass to glass<\/dt><dd>30 ms/, /12 MP/, /1\/2\.43 inch/, /PDAF autofocus/, /120 deg diagonal/, /Onboard storage<\/dt><dd>32 GB/, /File transfer<\/dt><dd>USB/, /Controller in<\/dt><dd>USB/,
+      /Betaflight &middot; INAV &middot; ArduPilot &middot; PX4/, /Ground station app<\/dt><dd>Warg Hangar/, /One link for picture, control and data/, /Your screen, your controller, your settings/, /Your Warg keeps getting better/,
+      /What you can run on it/, /VIN<\/dt><dd>5\.5&ndash;36&nbsp;V/])
+      assert.match(html, re, `${f} ${re}`);
+  }
+  assert.match(read('ghost.html'), /Recording and live<\/dt><dd>720p &middot; 90 fps/);
+  assert.match(read('greywind.html'), /Recording and live<\/dt><dd>1080p &middot; 60 fps/);
+  assert.match(PRODUCTS.ghost.line, /720p90 · 32 GB/);
+  assert.match(PRODUCTS.greywind.line, /1080p60 \/ 720p90 · 32 GB/);
+  assert.equal(PRODUCTS.greywind.listPricePaise, 35_999_00, 'Greywind price unchanged until decided');
+  const idx = read('index.html');
+  assert.match(idx, /<b>30 ms<\/b>/);
+  assert.match(idx, /PDF &middot; A5 &middot; 6 pages/);
+  assert.match(idx, /PDF &middot; A5 &middot; 8 pages/);
 });
 
-test('product pages and home page show the ground station web app', () => {
+test('Warg Hangar: on the product pages, the home page and its own page', () => {
   const root = new URL('../', import.meta.url);
-  for (const f of ['ghost.html', 'greywind.html']) {
+  for (const f of ['ghost.html', 'greywind.html', 'index.html']) {
     const html = readFileSync(new URL(f, root), 'utf8');
-    assert.match(html, /id="web-app"/, f);
+    assert.match(html, /id="hangar"/, f);
+    assert.match(html, /Warg Hangar app turns your phone into the ground station/, f);
     assert.doesNotMatch(html, /10-minute|10 minutes/, f + ': recording file length is not mentioned');
     for (const img of html.match(/img\/gs-[\w-]+\.webp/g) || []) assert.ok(readdirSync(new URL('img/', root)).includes(img.slice(4)), img);
   }
-  assert.match(readFileSync(new URL('index.html', root), 'utf8'), /id="web-app"|href="\/?ghost(\.html)?#web-app"/);
+  const page = readFileSync(new URL('web-app.html', root), 'utf8');
+  assert.match(page, /<title>Warg Hangar/);
+  assert.match(page, /App Store and Google Play/);
 });
